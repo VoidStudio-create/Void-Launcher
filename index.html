@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#0a0b0d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
-<header><div class="wrap bar"><a class="logo px" href="#top"><span class="void">Void</span><span class="lau">Launcher</span></a>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap bar"><a class="logo px" href="#top"><img src="logo.png" alt="" height="26"><span class="void">Void</span><span class="lau">Launcher</span></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" aria-label="Navigation principale"><a href="#fonctions">Fonctionnalités</a><a href="#visite">Visite guidée</a><a href="#installer">Installation</a><a href="#sources">Sources</a><a href="#limites">Limites</a><a href="#feedback">Feedback</a><a href="#faq">FAQ</a></nav>
 <a class="btn main" href="#telecharger">Télécharger</a></div></header>
 <main id="top">
 <section class="hero"><div class="wrap"><div>
-<h1 class="px"><span class="void">Void</span><span class="lau">Launcher</span></h1>
+<img class="hero-logo" src="logo.png" alt="Logo VoidLauncher : un V en pixels bleus" width="110"><h1 class="px"><span class="void">Void</span><span class="lau">Launcher</span></h1>
 <p style="font-size:1.4rem;font-weight:600">Un launcher Minecraft minimaliste. Tout au même endroit.</p>
 <p class="sub">VoidLauncher lance le jeu et installe mods, modpacks, shaders, packs de ressources, data packs et mondes depuis une seule interface.</p>
 <div class="cta"><a class="btn main" href="#telecharger">Télécharger</a><a class="btn" href="#fonctions">Voir les fonctionnalités</a></div></div>
@@ -33,7 +33,7 @@
 <p class="todo" style="max-width:none">[À vérifier : Java doit-il être installé par l'utilisateur pour certaines versions de Minecraft ? Windows peut afficher un avertissement au premier lancement d'un .exe peu connu : à expliquer si c'est ton cas.]</p>
 <div id="telecharger" class="card" style="margin-top:24px"><h3>Télécharger VoidLauncher</h3>
 <p>Gratuit. Version 1.0 pour Windows (fichier .exe). Auteurs : VoidStudio, en co-développement avec Claude. Licence : tous droits réservés.</p>
-<p style="margin-top:12px"><a class="btn main" href="#">Télécharger le .exe</a> <span class="todo">[lien vers la Release GitHub à remplir]</span></p></div></div></section>
+<p style="margin-top:12px"><a class="btn main" href="https://github.com/VoidStudio-create/Void-Launcher-Site/releases/latest">Télécharger le .exe</a></p></div></div></section>
 <section id="sources"><div class="wrap"><h2>Sources de contenu</h2>
 <div class="tw"><table><thead><tr><th scope="col">Onglet</th><th scope="col">Modrinth</th><th scope="col">CurseForge (clé API)</th><th scope="col">GitHub</th></tr></thead><tbody><tr><td>Mods</td><td class="y">✔ oui</td><td class="y">✔ oui</td><td class="y">✔ oui</td></tr><tr><td>Modpacks</td><td class="y">✔ oui</td><td class="y">✔ oui</td><td class="n">non</td></tr><tr><td>Data Packs</td><td class="y">✔ oui</td><td class="y">✔ oui</td><td class="y">✔ oui</td></tr><tr><td>Resource Packs</td><td class="y">✔ oui</td><td class="y">✔ oui</td><td class="y">✔ oui</td></tr><tr><td>Shaders</td><td class="y">✔ oui</td><td class="y">✔ oui</td><td class="y">✔ oui</td></tr><tr><td>Worlds</td><td class="n">non</td><td class="y">✔ oui</td><td class="y">✔ oui</td></tr></tbody></table></div>
 <p style="margin-top:16px;color:var(--mute)">Modrinth et GitHub ne demandent aucune clé (GitHub limite à 60 requêtes par heure). Pour CurseForge, crée gratuitement une clé API sur console.curseforge.com. OptiFine est téléchargé depuis le site officiel optifine.net.</p></div></section>
@@ -42,9 +42,9 @@
 <p class="cap">Tu as trouvé un bug, une idée, ou quelque chose qui n'est pas clair ? Dis-le-nous sur GitHub.</p>
 <div class="grid"><div class="card"><h3>Signaler un bug</h3><p>Ouvre une « issue » sur GitHub. Dis ce que tu faisais, ce qui s'est passé, et colle le texte de <b>About &gt; Copy debug info</b>.</p></div>
 <div class="card"><h3>Proposer une idée</h3><p>Ouvre aussi une issue en expliquant ce que tu aimerais pouvoir faire dans VoidLauncher.</p></div></div>
-<p style="margin-top:16px"><a class="btn main" href="#">Ouvrir une issue sur GitHub</a> <span class="todo">[lien vers les Issues du dépôt à remplir]</span></p></div></section>
+<p style="margin-top:16px"><a class="btn main" href="https://github.com/VoidStudio-create/Void-Launcher-Site/issues/new">Ouvrir une issue sur GitHub</a></p></div></section>
 <section id="faq"><div class="wrap"><h2>Questions fréquentes</h2><details><summary>Faut-il un compte Microsoft ?</summary><p>Non, le launcher fonctionne en mode hors-ligne avec un pseudo. Pour jouer sur des serveurs qui demandent une authentification, ce n'est pas suffisant.</p></details><details><summary>Est-ce que ça marche avec Forge et Fabric ?</summary><p>Oui, ainsi qu'avec Vanilla et OptiFine.</p></details><details><summary>Où sont mes mods ?</summary><p>Dans un dossier par version (instances/forge-1.20.1, par exemple). Le bouton Open folder de chaque onglet l'ouvre.</p></details><details><summary>Les mods requis sont-ils installés tout seuls ?</summary><p>Oui, pour Modrinth et CurseForge. Pour GitHub, il faut vérifier la page du mod.</p></details><details><summary>Puis-je installer un fichier téléchargé ailleurs ?</summary><p>Oui : Import file… ou Add zip selon l'onglet.</p></details><details><summary>Puis-je désactiver un mod sans le supprimer ?</summary><p>Oui, dans Installed mods, avec la case à cocher.</p></details><details><summary>Comment utiliser CurseForge ?</summary><p>Crée une clé API gratuite sur console.curseforge.com et colle-la dans Settings.</p></details><details><summary>Est-ce officiel ?</summary><p>Non. VoidLauncher n'est pas affilié à Mojang Studios ni à Microsoft.</p></details><details><summary>Comment signaler un bug ?</summary><p>Ouvre une issue sur GitHub (section Feedback ci-dessus) et colle le texte de About &gt; Copy debug info.</p></details></div></section>
 </main>
 <footer><div class="wrap"><p>VoidLauncher n'est pas affilié à Mojang Studios ni à Microsoft. Minecraft est une marque de Mojang Studios.</p>
-© 2026 VoidStudio. Tous droits réservés. Créé par VoidStudio, en co-développement avec Claude.· <a href="#feedback">Feedback</a> · <a href="#telecharger">Télécharger</a></p></div></footer>
+© 2026 VoidStudio. Tous droits réservés. Créé par VoidStudio, en co-développement avec Claude., en co-développement avec Claude. · <a href="#feedback">Feedback</a> · <a href="#telecharger">Télécharger</a></p></div></footer>
 <script src="main.js"></script></body></html>

@@ -59,3 +59,5 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-si
 nav{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--side);padding:14px 20px;border-bottom:1px solid var(--line)}nav.open{display:flex}
 .bar>.btn.main{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn.main:active{transform:none}}
+
+.logo{display:flex;align-items:center;gap:10px}.logo img,.hero-logo{width:auto;image-rendering:pixelated}.hero-logo{display:block;margin-bottom:18px;height:auto}
