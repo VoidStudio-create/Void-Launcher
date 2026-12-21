@@ -1,0 +1,44 @@
+name: Build VoidMenu
+
+on:
+  push:
+    paths:
+      - 'voidmenu/**'
+      - '.github/workflows/build-voidmenu.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.1.1'
+
+      - name: Build the mod
+        working-directory: voidmenu
+        run: gradle build --no-daemon
+
+      - name: Copy the jar into voidserver_mods
+        run: |
+          ls -la voidmenu/build/libs
+          mkdir -p voidserver_mods
+          cp voidmenu/build/libs/voidmenu-1.0.0.jar voidserver_mods/voidmenu.jar
+
+      - name: Commit the jar
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add voidserver_mods/voidmenu.jar
+          git commit -m "Update voidmenu.jar" || echo "No change"
+          git push
