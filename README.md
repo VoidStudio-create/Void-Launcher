@@ -1,6 +1,5 @@
 # VoidLauncher
 
-<<<<<<< HEAD
 A minimalist Minecraft launcher: play, add content and join VoidServer from a single interface.
 
 **[Official website](https://voidstudio-create.github.io/Void-Launcher/)**
