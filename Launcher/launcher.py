@@ -66,9 +66,9 @@ VOIDSERVER_MODS = [
     ("jei-1_20_1-forge-15_75_0_244.jar", "b937806f542099faf1b8df9b88ab425158a55183", 6629966),
     ("mezz_config-1_20_1-forge-0_7_6.jar", "e41e9c7399c6ea24e3766f7c9f33f6e0711e2783", 386918),
     ("xaerominimap-forge-1_20_1-26_6_0.jar", "ee73886f2f5f27bf28cffa7cc8f2b9b4540df2aa", 2196194),
-    ("easy_npc-forge-1_20_1-7_23_0.jar", "3bfc58d450ef5eb81964aa90d5b0f89bc9a27363", 3044261),
-    ("easy_npc_config_ui-forge-1_20_1-7_23_0.jar", "cc9e241d1c9b056a4a59bf0a822b37f919437978", 992850),
-    ("worldedit-mod-7_2_15.jar", "9c52765ca56f917ef8cbafc20e9a4f45c346508f", 5825402),
+    ("easy_npc-forge-1.20.1-7.23.0.jar", "3bfc58d450ef5eb81964aa90d5b0f89bc9a27363", 3044261),
+    ("easy_npc_config_ui-forge-1.20.1-7.23.0.jar", "cc9e241d1c9b056a4a59bf0a822b37f919437978", 992850),
+    ("worldedit-mod-7.2.15.jar", "9c52765ca56f917ef8cbafc20e9a4f45c346508f", 5825402),
     ("voidmenu.jar", None, 0),   # our own menu mod (one Join button); optional, always the latest
 ]
 # Mods are downloaded from this GitHub folder (file names must match the list above)

@@ -20,7 +20,7 @@ public class VoidTitleScreen extends Screen {
         int cx = this.width / 2;
         int y = this.height / 2 - 20;
 
-        this.addRenderableWidget(Button.builder(Component.literal("Rejoindre VoidServer"), button -> joinServer())
+        this.addRenderableWidget(Button.builder(Component.literal("Join VoidServer"), button -> joinServer())
                 .bounds(cx - 100, y, 200, 20).build());
         this.addRenderableWidget(Button.builder(Component.translatable("menu.options"),
                         button -> this.minecraft.setScreen(new OptionsScreen(this, this.minecraft.options)))
