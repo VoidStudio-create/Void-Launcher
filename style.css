@@ -103,8 +103,4 @@ background-size:22px 22px,16px 16px,28px 28px,16px 16px;background-position:92% 
 .wbody{height:400px}
 .pane.home{justify-content:center;padding-top:12px}
 .srow{flex-wrap:wrap}.srow .field.grow{flex:1 1 110px;min-width:110px;white-space:nowrap;overflow:hidden}
-<<<<<<< HEAD
 .srow .chip,.srow .b{align-items:center}
-=======
-.srow .chip,.srow .b{align-items:center}
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
