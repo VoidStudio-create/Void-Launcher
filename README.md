@@ -5,7 +5,7 @@ A minimalist Minecraft launcher: play, add content and join VoidServer from a si
 
 **[Official website](https://voidstudio-create.github.io/Void-Launcher/)**
 
-**[Download the latest release](https://github.com/VoidStudio-create/Void-Launcher/releases/latest)** (Windows `.exe`, free, version 1.0)
+**[Download the latest release](https://github.com/VoidStudio-create/Void-Launcher/releases/latest)** (Windows `.exe`, free, version 1.6)
 
 ## Features
 

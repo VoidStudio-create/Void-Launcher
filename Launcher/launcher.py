@@ -47,11 +47,8 @@ APP_VERSION = "1.0"
 UI_FONT = "Segoe UI" if sys.platform.startswith("win") else "Helvetica"
 CONFIG_PATH = os.path.join(os.path.expanduser("~"), ".voidlauncher.json")
 OPTIFINE_URL = "https://optifine.net"
-<<<<<<< HEAD
 VOID_GITHUB_URL = "https://github.com/VoidStudio-create/Void-Launcher"
 VOID_SITE_URL = "https://voidstudio-create.github.io/Void-Launcher/"   # put your website address here (e.g. "https://my-site.com"); hidden while empty
-=======
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
 HTTP_HEADERS = {"User-Agent": "Mozilla/5.0 (VoidLauncher)"}
 API_HEADERS = {"User-Agent": "VoidLauncher/1.0 (personal Minecraft launcher)"}
 
@@ -69,12 +66,9 @@ VOIDSERVER_MODS = [
     ("jei-1_20_1-forge-15_75_0_244.jar", "b937806f542099faf1b8df9b88ab425158a55183", 6629966),
     ("mezz_config-1_20_1-forge-0_7_6.jar", "e41e9c7399c6ea24e3766f7c9f33f6e0711e2783", 386918),
     ("xaerominimap-forge-1_20_1-26_6_0.jar", "ee73886f2f5f27bf28cffa7cc8f2b9b4540df2aa", 2196194),
-<<<<<<< HEAD
     ("easy_npc-forge-1_20_1-7_23_0.jar", "3bfc58d450ef5eb81964aa90d5b0f89bc9a27363", 3044261),
     ("easy_npc_config_ui-forge-1_20_1-7_23_0.jar", "cc9e241d1c9b056a4a59bf0a822b37f919437978", 992850),
     ("worldedit-mod-7_2_15.jar", "9c52765ca56f917ef8cbafc20e9a4f45c346508f", 5825402),
-=======
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
     ("voidmenu.jar", None, 0),   # our own menu mod (one Join button); optional, always the latest
 ]
 # Mods are downloaded from this GitHub folder (file names must match the list above)
@@ -927,11 +921,8 @@ GLYPHS = {
     "l": ["X", "X", "X", "X", "X", "X", "X"],
     "y": [".....", ".....", "X...X", "X...X", ".XXXX", "....X", "XXXX."],
     "J": ["....X", "....X", "....X", "....X", "....X", "X...X", ".XXX."],
-<<<<<<< HEAD
     "S": [".XXXX", "X....", "X....", ".XXX.", "....X", "....X", "XXXX."],
     "v": [".....", ".....", "X...X", "X...X", "X...X", ".X.X.", "..X.."],
-=======
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
 }
 
 
@@ -1033,12 +1024,8 @@ def ensure_voidserver_mods(mods_dir, local_dir, mods=None, base_url=None,
 
 
 class PixelButton(tk.Canvas):
-<<<<<<< HEAD
     def __init__(self, parent, command, width=340, height=62, label="Play"):
         self.label_text = label
-=======
-    def __init__(self, parent, command, width=340, height=62):
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
         super().__init__(parent, width=width, height=height, bg=BG_MAIN,
                          highlightthickness=0, cursor="hand2")
         self.w, self.h, self.command = width, height, command
@@ -1083,19 +1070,11 @@ class PixelButton(tk.Canvas):
                               outline="", stipple="gray25")
         cy = top + (self.h - depth) // 2
         scale = 4
-<<<<<<< HEAD
         tw = pixel_width(self.label_text, scale)
         total = 22 + 18 + tw
         x0 = (self.w - total) // 2
         self.create_polygon(x0, cy - 11, x0, cy + 11, x0 + 20, cy, fill=label, outline="")
         draw_pixel_text(self, x0 + 40, cy - 14, self.label_text, scale, label,
-=======
-        tw = pixel_width("Play", scale)
-        total = 22 + 18 + tw
-        x0 = (self.w - total) // 2
-        self.create_polygon(x0, cy - 11, x0, cy + 11, x0 + 20, cy, fill=label, outline="")
-        draw_pixel_text(self, x0 + 40, cy - 14, "Play", scale, label,
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
                         None if self.disabled else BLUE_DARK, "label")
 
 
@@ -2548,7 +2527,6 @@ class VoidLauncher:
 
     # ---------- VoidServer page ----------
     def build_voidserver(self):
-<<<<<<< HEAD
         cv = tk.Canvas(self.content, bg=BG_MAIN, highlightthickness=0)
         self.vs_canvas = cv
         self.vs_logo = self.logo.zoom(2)
@@ -2617,44 +2595,6 @@ class VoidLauncher:
         y += 62 + 16
         cv.coords(self.vs_w_prog, w // 2, y)
         cv.coords(self.vs_w_status, w // 2, y + 12)
-=======
-        f = tk.Frame(self.content, bg=BG_MAIN)
-        inner = tk.Frame(f, bg=BG_MAIN)
-        inner.pack(anchor="nw", padx=56, pady=36, fill=tk.X)
-        tk.Label(inner, text="VoidServer", bg=BG_MAIN, fg=TEXT_MAIN, font=(UI_FONT, 22, "bold")).pack(anchor="w")
-        tk.Label(inner, text="One click: Minecraft, Java, Forge and the mods (from GitHub) download by themselves, then the game joins the server.",
-                 bg=BG_MAIN, fg=TEXT_DIM, font=(UI_FONT, 10)).pack(anchor="w", pady=(4, 0))
-
-        card = tk.Frame(inner, bg=BG_PANEL, highlightbackground=BORDER, highlightthickness=1)
-        card.pack(anchor="w", pady=(22, 0), fill=tk.X)
-        mods_txt = ", ".join(re.split(r"[-_]\d", m[0][:-4])[0] for m in VOIDSERVER_MODS if m[1])
-        for label, value in (("Server", VOIDSERVER_HOST if VOIDSERVER_PORT == "25565" else f"{VOIDSERVER_HOST}:{VOIDSERVER_PORT}"),
-                             ("Minecraft", VOIDSERVER_MC), ("Forge", VOIDSERVER_FORGE.split("-", 1)[1]),
-                             ("Mods", mods_txt)):
-            line = tk.Frame(card, bg=BG_PANEL)
-            line.pack(fill=tk.X, padx=18, pady=(10, 0))
-            tk.Label(line, text=label, width=10, anchor="w", bg=BG_PANEL, fg=TEXT_DIM, font=(UI_FONT, 10)).pack(side=tk.LEFT)
-            tk.Label(line, text=value, anchor="w", justify="left", wraplength=420, bg=BG_PANEL, fg=TEXT_MAIN,
-                     font=(UI_FONT, 10)).pack(side=tk.LEFT, fill=tk.X)
-        tk.Frame(card, bg=BG_PANEL, height=12).pack()
-
-        tk.Label(inner, text="Username", bg=BG_MAIN, fg=TEXT_MAIN, font=(UI_FONT, 12)).pack(anchor="w", pady=(18, 4))
-        e = tk.Entry(inner, textvariable=self.user_var, bg=BG_INPUT, fg=TEXT_MAIN, insertbackground=BLUE,
-                     relief="flat", font=(UI_FONT, 11), width=30, highlightthickness=1,
-                     highlightbackground=BORDER, highlightcolor=BLUE)
-        e.pack(anchor="w", ipady=6)
-        e.bind("<FocusOut>", lambda ev: self.save_config())
-
-        self.vs_btn = flat_button(inner, "JOIN VOIDSERVER", self.run_voidserver, primary=True)
-        self.vs_btn.config(font=(UI_FONT, 14, "bold"), padx=48, pady=12)
-        self.vs_btn.pack(anchor="w", pady=(24, 0))
-        self.vs_progress = tk.Canvas(inner, width=340, height=4, bg=BORDER, highlightthickness=0)
-        self.vs_progress.pack(anchor="w", pady=(18, 0))
-        self.vs_bar = self.vs_progress.create_rectangle(0, 0, 0, 4, fill=BLUE, outline="")
-        self.vs_status = tk.Label(inner, text="Ready", bg=BG_MAIN, fg=TEXT_DIM, font=(UI_FONT, 10))
-        self.vs_status.pack(anchor="w", pady=(6, 0))
-        return f
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
 
     def vs_set_status(self, text, color=TEXT_DIM):
         self.vs_status.config(text=text, fg=color)
@@ -2676,11 +2616,7 @@ class VoidLauncher:
         self.save_config()
         self.busy = True
         self.play.set_disabled(True)
-<<<<<<< HEAD
         self.vs_btn.set_disabled(True)
-=======
-        self.vs_btn.config(state="disabled")
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
         ram = max(1, min(self.ram_var.get(), self.max_ram))
         threading.Thread(target=self._launch_voidserver, args=(name, ram), daemon=True).start()
 
@@ -2693,21 +2629,13 @@ class VoidLauncher:
             "setProgress": lambda p: ui(0, lambda: self.vs_set_progress(p / state["max"])),
         }
         try:
-<<<<<<< HEAD
             ui(0, lambda: self.vs_set_status("Downloading Minecraft and Java…", BLUE))
-=======
-            ui(0, lambda: self.vs_set_status(f"Downloading Minecraft {VOIDSERVER_MC} and Java…", BLUE))
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
             minecraft_launcher_lib.install.install_minecraft_version(VOIDSERVER_MC, self.mc_dir, callback=callback)
             profiles = os.path.join(self.mc_dir, "launcher_profiles.json")
             if not os.path.exists(profiles):
                 with open(profiles, "w", encoding="utf-8") as f:
                     json.dump({"profiles": {}, "version": 3}, f)
-<<<<<<< HEAD
             ui(0, lambda: self.vs_set_status("Installing Forge…", BLUE))
-=======
-            ui(0, lambda: self.vs_set_status(f"Installing Forge {VOIDSERVER_FORGE}…", BLUE))
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
             extra = {}
             if "java" in inspect.signature(minecraft_launcher_lib.forge.install_forge_version).parameters:
                 extra["java"] = self._find_java(VOIDSERVER_MC)     # Java 17 downloaded with Minecraft
@@ -2748,11 +2676,7 @@ class VoidLauncher:
             def done():
                 self.busy = False
                 self.play.set_disabled(False)
-<<<<<<< HEAD
                 self.vs_btn.set_disabled(False)
-=======
-                self.vs_btn.config(state="normal")
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
                 self.vs_set_progress(0)
             ui(0, done)
 
@@ -2844,7 +2768,6 @@ class VoidLauncher:
             lbl.bind("<Button-1>", lambda e: webbrowser.open(url))
             lbl.grid(**grid)
 
-<<<<<<< HEAD
         # project links
         c = card("VoidStudio")
         links = tk.Frame(c, bg=BG_PANEL)
@@ -2855,8 +2778,6 @@ class VoidLauncher:
         for i, (name, url) in enumerate(project_links):
             link(links, f"{name}  ·  {url.split('://', 1)[-1].rstrip('/')}", url, row=0, column=i, padx=(0, 22))
 
-=======
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
         # what the launcher can do
         c = card("What you can do")
         features = [
@@ -3271,8 +3192,4 @@ class VoidLauncher:
 if __name__ == "__main__":
     root = tk.Tk()
     VoidLauncher(root)
-<<<<<<< HEAD
     root.mainloop()
-=======
-    root.mainloop()
->>>>>>> 9e1ff50008389cbcd036830f8f8e213cffacc3ad
